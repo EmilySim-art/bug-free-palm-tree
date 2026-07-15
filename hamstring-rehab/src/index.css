@@ -1,3 +1,16 @@
+:root {
+  --paper: #f7f5ef;
+  --panel: #fdfcf8;
+  --ink: #232d25;
+  --ink-soft: #5c665c;
+  --hairline: #ddd8c9;
+  --accent: #2c5237;
+  --accent-soft: #e9ede2;
+  --good: #6f9455;
+  --warn: #cfa03c;
+  --bad: #b4574a;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +19,8 @@
 
 body {
   font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  background: linear-gradient(160deg, #f1f8e9 0%, #e8f5e9 55%, #dcedc8 100%);
+  background: var(--paper);
   min-height: 100vh;
-  color: #1b3a24;
+  color: var(--ink);
+  line-height: 1.55;
 }

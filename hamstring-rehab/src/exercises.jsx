@@ -1,10 +1,10 @@
 // 햄스트링 재활 운동 목록 + 사람 일러스트 (SVG)
 // 각 일러스트는 CSS 애니메이션으로 동작을 반복해서 보여준다.
 
-const SKIN = '#8d6e63'
-const BODY = '#2e7d32'
-const LIMB = '#388e3c'
-const MAT = '#a5d6a7'
+const SKIN = '#a98467'
+const BODY = '#2c4636'
+const LIMB = '#3c5a46'
+const MAT = '#d9d4c3'
 
 function LyingLegRaise() {
   return (
@@ -40,7 +40,7 @@ function TowelStretch() {
         <line x1="105" y1="98" x2="112" y2="35" stroke={LIMB} strokeWidth="9" strokeLinecap="round" />
         <line x1="112" y1="35" x2="118" y2="24" stroke={SKIN} strokeWidth="7" strokeLinecap="round" />
         {/* 수건 */}
-        <path d="M 70 80 Q 95 45 113 30" fill="none" stroke="#ffcc80" strokeWidth="5" strokeLinecap="round" />
+        <path d="M 70 80 Q 95 45 113 30" fill="none" stroke="#c9a227" strokeWidth="5" strokeLinecap="round" />
       </g>
       {/* 팔 (수건 잡기) */}
       <line x1="60" y1="98" x2="72" y2="80" stroke={LIMB} strokeWidth="7" strokeLinecap="round" />
@@ -70,7 +70,7 @@ function StandingStretch() {
     <svg viewBox="0 0 220 130" className="exercise-svg" aria-label="서서 햄스트링 스트레칭 동작">
       <rect x="10" y="118" width="200" height="6" rx="3" fill={MAT} />
       {/* 낮은 발판 */}
-      <rect x="140" y="98" width="40" height="20" rx="3" fill="#c8e6c9" stroke="#81c784" />
+      <rect x="140" y="98" width="40" height="20" rx="3" fill="#eceadf" stroke="#b5ae97" />
       <g className="anim-lean">
         {/* 머리 */}
         <circle cx="72" cy="30" r="11" fill={SKIN} />
@@ -93,9 +93,9 @@ function SeatedKneeExtension() {
     <svg viewBox="0 0 220 130" className="exercise-svg" aria-label="앉아서 무릎 펴기 동작">
       <rect x="10" y="118" width="200" height="6" rx="3" fill={MAT} />
       {/* 의자 */}
-      <rect x="55" y="75" width="50" height="8" rx="3" fill="#c8e6c9" stroke="#81c784" />
-      <line x1="60" y1="83" x2="60" y2="118" stroke="#81c784" strokeWidth="5" strokeLinecap="round" />
-      <line x1="100" y1="83" x2="100" y2="118" stroke="#81c784" strokeWidth="5" strokeLinecap="round" />
+      <rect x="55" y="75" width="50" height="8" rx="3" fill="#eceadf" stroke="#b5ae97" />
+      <line x1="60" y1="83" x2="60" y2="118" stroke="#b5ae97" strokeWidth="5" strokeLinecap="round" />
+      <line x1="100" y1="83" x2="100" y2="118" stroke="#b5ae97" strokeWidth="5" strokeLinecap="round" />
       {/* 머리 */}
       <circle cx="80" cy="28" r="11" fill={SKIN} />
       {/* 몸통 */}

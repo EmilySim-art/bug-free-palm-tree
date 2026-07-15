@@ -27,7 +27,7 @@ function painLevel(pain) {
 }
 
 const PAIN_LABELS = ['전혀 안 아픔', '살짝 뻐근함', '가벼운 통증', '신경 쓰이는 통증', '뚜렷한 통증', '꽤 아픔', '많이 아픔', '심한 통증', '매우 심함', '움직이기 힘듦', '극심한 통증']
-const CONDITIONS = ['아주 좋음 😀', '괜찮음 🙂', '보통 😐', '불편함 😕', '나쁨 😣']
+const CONDITIONS = ['아주 좋음', '괜찮음', '보통', '불편함', '나쁨']
 
 function beep() {
   try {
@@ -86,7 +86,7 @@ export default function App() {
         setAlarmRinging(true)
         beep()
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('햄스트링 재활 시간이에요! 🌿', { body: '오늘의 재활 운동을 시작해 보세요.' })
+          new Notification('햄스트링 재활 시간입니다', { body: '오늘의 재활 운동을 시작해 보세요.' })
         }
       }
     }, 1000)
@@ -167,9 +167,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>
-          <span className="leaf">🌿</span> 햄스트링 재활 트래커
-        </h1>
+        <div className="wordmark">
+          <span className="wordmark-eyebrow">Hamstring Rehabilitation</span>
+          <h1>햄스트링 재활 트래커</h1>
+        </div>
         <nav>
           <button className={view === 'home' ? 'active' : ''} onClick={() => setView('home')}>홈</button>
           <button className={view === 'workout' || view === 'record' ? 'active' : ''} onClick={startWorkout}>오늘의 운동</button>
@@ -179,7 +180,7 @@ export default function App() {
 
       {alarmRinging && (
         <div className="alarm-banner" role="alert">
-          <span>⏰ 재활 운동 시간이에요! 오늘도 회복 한 걸음 🌱</span>
+          <span>재활 운동 시간입니다. 오늘도 회복 한 걸음.</span>
           <div>
             <button className="primary" onClick={startWorkout}>지금 시작</button>
             <button onClick={() => setAlarmRinging(false)}>나중에</button>
@@ -193,14 +194,15 @@ export default function App() {
             <h2>오늘도 천천히, 꾸준히 회복해요</h2>
             <p>매일 정해진 시간에 재활 운동을 하고, 통증과 컨디션을 기록하면 회복 흐름을 한눈에 볼 수 있어요.</p>
             {todayRecord ? (
-              <p className="done-msg">✅ 오늘의 운동 완료! 통증 {todayRecord.pain}/10 · {todayRecord.condition}</p>
+              <p className="done-msg">오늘의 운동 완료 — 통증 {todayRecord.pain}/10 · {todayRecord.condition}</p>
             ) : (
               <button className="primary big" onClick={startWorkout}>오늘의 재활 운동 시작하기</button>
             )}
           </section>
 
           <section className="card">
-            <h3>⏰ 재활 알람</h3>
+            <span className="section-label">알람</span>
+            <h3>재활 알람</h3>
             <p className="hint">알람 시간이 되면 소리와 함께 알려드려요.</p>
             <div className="alarm-row">
               <input
@@ -221,7 +223,8 @@ export default function App() {
           </section>
 
           <section className="card">
-            <h3>📋 오늘의 운동 구성</h3>
+            <span className="section-label">프로그램</span>
+            <h3>오늘의 운동 구성</h3>
             <ul className="exercise-list">
               {EXERCISES.map((ex, i) => (
                 <li key={ex.id}>
@@ -257,7 +260,7 @@ export default function App() {
 
             <div className="timer-row">
               <span className={`timer ${secondsLeft === 0 ? 'timer-done' : ''}`}>
-                {secondsLeft === 0 ? '완료! 🎉' : `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`}
+                {secondsLeft === 0 ? '완료' : `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`}
               </span>
               {secondsLeft > 0 && (
                 <button onClick={() => setTimerRunning((r) => !r)}>
@@ -272,7 +275,7 @@ export default function App() {
               {exerciseIdx < EXERCISES.length - 1 ? (
                 <button className="primary" onClick={() => gotoExercise(exerciseIdx + 1)}>다음 →</button>
               ) : (
-                <button className="primary" onClick={finishWorkout}>운동 마치고 기록하기 ✍️</button>
+                <button className="primary" onClick={finishWorkout}>운동 마치고 기록하기</button>
               )}
             </div>
           </section>
