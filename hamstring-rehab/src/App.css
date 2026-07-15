@@ -1,0 +1,514 @@
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  color: #1b5e20;
+}
+
+.leaf {
+  margin-right: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  border: 1px solid #a5d6a7;
+  background: #ffffff;
+  color: #2e7d32;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background: #e8f5e9;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+nav button.active,
+button.primary {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #1b5e20;
+}
+
+button.big {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  margin-top: 14px;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #ffffffcc;
+  backdrop-filter: blur(4px);
+  border: 1px solid #c8e6c9;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.08);
+}
+
+.card h2 {
+  color: #1b5e20;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  color: #2e7d32;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.done-msg {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #e8f5e9;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.hint {
+  color: #6b8f72;
+  font-size: 0.88rem;
+}
+
+.alarm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.alarm-row input[type='time'] {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #a5d6a7;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+}
+
+.alarm-set {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.alarm-banner {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff8e1;
+  border: 2px solid #ffb300;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.alarm-banner > div {
+  display: flex;
+  gap: 8px;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 179, 0, 0); }
+}
+
+.exercise-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.exercise-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #c8e6c9;
+  color: #1b5e20;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ---- 운동 화면 ---- */
+
+.workout-card {
+  text-align: center;
+}
+
+.workout-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.step {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.step.current {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+.step.done {
+  background: #a5d6a7;
+  border-color: #a5d6a7;
+  color: #1b5e20;
+}
+
+.illustration-box {
+  background: #f1f8e9;
+  border: 1px solid #dcedc8;
+  border-radius: 16px;
+  margin: 14px auto;
+  padding: 10px;
+  max-width: 440px;
+}
+
+.exercise-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reps {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.description {
+  margin-top: 6px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+
+.timer {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1b5e20;
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+}
+
+.timer-done {
+  color: #2e7d32;
+  font-size: 1.2rem;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* ---- SVG 애니메이션 ---- */
+
+.anim-raise-leg {
+  transform-origin: 105px 98px;
+  animation: raiseLeg 3s ease-in-out infinite;
+}
+
+@keyframes raiseLeg {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-45deg); }
+}
+
+.anim-hold-stretch {
+  transform-origin: 105px 98px;
+  animation: holdStretch 4s ease-in-out infinite;
+}
+
+@keyframes holdStretch {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+.anim-bridge {
+  transform-origin: 46px 97px;
+  animation: bridge 3s ease-in-out infinite;
+}
+
+@keyframes bridge {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+.anim-lean {
+  transform-origin: 95px 78px;
+  animation: lean 4s ease-in-out infinite;
+}
+
+@keyframes lean {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.anim-extend-knee {
+  transform-origin: 112px 76px;
+  animation: extendKnee 3s ease-in-out infinite;
+}
+
+@keyframes extendKnee {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-80deg); }
+}
+
+/* ---- 기록 화면 ---- */
+
+.field-label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 600;
+}
+
+.pain-slider {
+  width: 100%;
+  accent-color: #2e7d32;
+}
+
+.pain-slider.warn {
+  accent-color: #f9a825;
+}
+
+.pain-slider.bad {
+  accent-color: #d84315;
+}
+
+.pain-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #6b8f72;
+}
+
+.pain-text.good { color: #2e7d32; }
+.pain-text.warn { color: #f9a825; }
+.pain-text.bad { color: #d84315; }
+
+.condition-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+}
+
+.chip-on {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #a5d6a7;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  resize: vertical;
+}
+
+/* ---- 캘린더 ---- */
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-weekdays {
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #6b8f72;
+  font-weight: 600;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid #dcedc8;
+  background: #fbfef9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cal-cell.empty {
+  border: none;
+  background: transparent;
+}
+
+.cal-cell.today {
+  outline: 2px solid #2e7d32;
+  outline-offset: 1px;
+}
+
+.cal-cell .day-num {
+  background: #ffffffd9;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1b3a24;
+}
+
+.cal-cell.filled {
+  cursor: pointer;
+}
+
+.cal-cell.filled.good { background: #66bb6a; border-color: #4caf50; }
+.cal-cell.filled.warn { background: #ffca28; border-color: #ffb300; }
+.cal-cell.filled.bad { background: #ef5350; border-color: #e53935; }
+
+.cal-cell.filled:hover {
+  filter: brightness(1.08);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #445c4b;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.dot.good { background: #66bb6a; }
+.dot.warn { background: #ffca28; }
+.dot.bad { background: #ef5350; }
+
+/* ---- 팝업 ---- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 58, 36, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 12px 40px rgba(27, 58, 36, 0.25);
+}
+
+.modal h3 {
+  color: #1b5e20;
+}
+
+.memo-box {
+  background: #f1f8e9;
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 48px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
