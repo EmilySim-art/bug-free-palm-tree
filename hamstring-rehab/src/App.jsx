@@ -235,7 +235,7 @@ export default function App() {
 
       {view === 'workout' && (
         <main className="panel">
-          <section className="card workout-card">
+          <section className={`card workout-card ${timerRunning ? 'is-running' : ''}`}>
             <div className="workout-progress">
               {EXERCISES.map((ex, i) => (
                 <button
@@ -248,20 +248,30 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <h2>{exerciseIdx + 1}. {currentExercise.name}</h2>
+            <div className="workout-title-row">
+              <h2>{exerciseIdx + 1}. {currentExercise.name}</h2>
+              {timerRunning && <span className="live-pill"><i className="live-dot" />운동 중</span>}
+            </div>
             <div className="illustration-box">
               <Illustration />
             </div>
             <p className="reps">{currentExercise.reps}</p>
             <p className="description">{currentExercise.description}</p>
 
+            <div className="timer-progress-track" aria-hidden="true">
+              <div
+                className="timer-progress-fill"
+                style={{ width: `${((currentExercise.duration - secondsLeft) / currentExercise.duration) * 100}%` }}
+              />
+            </div>
+
             <div className="timer-row">
               <span className={`timer ${secondsLeft === 0 ? 'timer-done' : ''}`}>
                 {secondsLeft === 0 ? '완료' : `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`}
               </span>
               {secondsLeft > 0 && (
-                <button onClick={() => setTimerRunning((r) => !r)}>
-                  {timerRunning ? '일시정지' : '타이머 시작'}
+                <button className={timerRunning ? 'primary' : ''} onClick={() => setTimerRunning((r) => !r)}>
+                  {timerRunning ? '⏸ 일시정지' : '▶ 타이머 시작'}
                 </button>
               )}
               <button onClick={() => { setSecondsLeft(currentExercise.duration); setTimerRunning(false) }}>초기화</button>
