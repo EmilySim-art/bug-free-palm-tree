@@ -219,7 +219,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className="card">
+          <section className="card program-card">
             <span className="section-label">프로그램</span>
             <h3>오늘의 운동 구성</h3>
             <ul className="exercise-list">
