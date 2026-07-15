@@ -1,14 +1,14 @@
 :root {
-  --paper: #f7f5ef;
-  --panel: #fdfcf8;
-  --ink: #232d25;
-  --ink-soft: #5c665c;
-  --hairline: #ddd8c9;
-  --accent: #2c5237;
-  --accent-soft: #e9ede2;
-  --good: #6f9455;
-  --warn: #cfa03c;
-  --bad: #b4574a;
+  --paper: #eff8f1;
+  --panel: #ffffff;
+  --ink: #132619;
+  --ink-soft: #587263;
+  --hairline: #d5e8da;
+  --accent: #0ea24e;
+  --accent-soft: #ddf5e5;
+  --good: #2fc463;
+  --warn: #ffab1a;
+  --bad: #f5544a;
 }
 
 * {
