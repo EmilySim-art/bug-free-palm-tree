@@ -17,10 +17,14 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   background: var(--paper);
-  min-height: 100vh;
   color: var(--ink);
   line-height: 1.55;
 }

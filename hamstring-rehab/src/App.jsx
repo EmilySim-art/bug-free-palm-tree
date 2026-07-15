@@ -47,8 +47,8 @@ function beep() {
 }
 
 export default function App() {
-  // 앱을 열면 바로 운동부터 시작. 오늘 기록을 이미 남겼다면 홈으로.
-  const [view, setView] = useState(() => (loadRecords()[todayKey()] ? 'home' : 'workout'))
+  // 앱을 열면 항상 운동 화면부터 시작. 홈은 사용자가 탭했을 때만 보여준다.
+  const [view, setView] = useState('workout')
   const [records, setRecords] = useState(loadRecords)
   const [alarmTime, setAlarmTime] = useState(() => localStorage.getItem(ALARM_KEY) ?? '')
   const [alarmRinging, setAlarmRinging] = useState(false)
@@ -174,6 +174,7 @@ export default function App() {
         </div>
       </header>
 
+      <div className="view-area">
       {alarmRinging && (
         <div className="alarm-banner" role="alert">
           <span>재활 운동 시간입니다. 오늘도 회복 한 걸음.</span>
@@ -310,7 +311,7 @@ export default function App() {
             <label className="field-label" htmlFor="memo">메모</label>
             <textarea
               id="memo"
-              rows="3"
+              rows="2"
               placeholder="예: 스트레칭할 때 왼쪽 뒤쪽이 당겼음. 브릿지는 수월했음."
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
@@ -332,7 +333,7 @@ export default function App() {
             <div className="cal-grid cal-weekdays">
               {['일', '월', '화', '수', '목', '금', '토'].map((w) => <div key={w}>{w}</div>)}
             </div>
-            <div className="cal-grid">
+            <div className="cal-grid cal-days">
               {calendarCells.map((d, i) => {
                 if (d === null) return <div key={`empty-${i}`} className="cal-cell empty" />
                 const key = todayKey(new Date(calCursor.year, calCursor.month, d))
@@ -360,6 +361,7 @@ export default function App() {
           </section>
         </main>
       )}
+      </div>
 
       <nav className="tabbar" aria-label="주요 화면">
         <button className={`tab ${view === 'home' ? 'tab-on' : ''}`} onClick={() => setView('home')}>
