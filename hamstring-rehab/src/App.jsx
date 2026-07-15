@@ -47,7 +47,8 @@ function beep() {
 }
 
 export default function App() {
-  const [view, setView] = useState('home')
+  // 앱을 열면 바로 운동부터 시작. 오늘 기록을 이미 남겼다면 홈으로.
+  const [view, setView] = useState(() => (loadRecords()[todayKey()] ? 'home' : 'workout'))
   const [records, setRecords] = useState(loadRecords)
   const [alarmTime, setAlarmTime] = useState(() => localStorage.getItem(ALARM_KEY) ?? '')
   const [alarmRinging, setAlarmRinging] = useState(false)
