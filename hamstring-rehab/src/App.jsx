@@ -171,11 +171,6 @@ export default function App() {
           <span className="wordmark-eyebrow">Hamstring Rehabilitation</span>
           <h1>햄스트링 재활 트래커</h1>
         </div>
-        <nav>
-          <button className={view === 'home' ? 'active' : ''} onClick={() => setView('home')}>홈</button>
-          <button className={view === 'workout' || view === 'record' ? 'active' : ''} onClick={startWorkout}>오늘의 운동</button>
-          <button className={view === 'calendar' ? 'active' : ''} onClick={() => setView('calendar')}>캘린더</button>
-        </nav>
       </header>
 
       {alarmRinging && (
@@ -364,6 +359,21 @@ export default function App() {
           </section>
         </main>
       )}
+
+      <nav className="tabbar" aria-label="주요 화면">
+        <button className={`tab ${view === 'home' ? 'tab-on' : ''}`} onClick={() => setView('home')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" /></svg>
+          <span>홈</span>
+        </button>
+        <button className={`tab ${view === 'workout' || view === 'record' ? 'tab-on' : ''}`} onClick={startWorkout}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2m14 0h2M7 8v8m10-8v8M9 12h6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>
+          <span>운동</span>
+        </button>
+        <button className={`tab ${view === 'calendar' ? 'tab-on' : ''}`} onClick={() => setView('calendar')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2" fill="none" stroke="currentColor" strokeWidth="1.9" /><path d="M4 10h16M8.5 3.5v4m7-4v4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>
+          <span>캘린더</span>
+        </button>
+      </nav>
 
       {popupDate && records[popupDate] && (
         <div className="modal-backdrop" onClick={() => setPopupDate(null)}>

@@ -1,20 +1,15 @@
 .app {
-  max-width: 720px;
+  max-width: 430px;
   margin: 0 auto;
-  padding: 0 20px 72px;
+  padding: 0 16px calc(96px + env(safe-area-inset-bottom));
 }
 
-/* ---- 헤더 ---- */
+/* ---- 앱바 ---- */
 
 .app-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 28px 0 14px;
+  padding: 22px 0 12px;
   border-bottom: 3px solid var(--accent);
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .wordmark-eyebrow {
@@ -29,7 +24,7 @@
 }
 
 .app-header h1 {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.02em;
@@ -37,32 +32,49 @@
   line-height: 1.2;
 }
 
-nav {
+/* ---- 하단 탭바 ---- */
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(430px, 100%);
   display: flex;
-  gap: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--hairline);
+  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+  z-index: 30;
 }
 
-nav button {
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   border: none;
   background: none;
-  border-radius: 0;
-  padding: 8px 12px 10px;
+  border-radius: 12px;
+  padding: 7px 4px 5px;
   color: var(--ink-soft);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
-nav button:hover:not(:disabled) {
-  background: none;
-  color: var(--ink);
+.tab svg {
+  width: 24px;
+  height: 24px;
 }
 
-nav button.active {
-  background: none;
-  color: var(--ink);
+.tab:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.tab.tab-on {
+  color: var(--accent);
   font-weight: 800;
-  border-bottom: 3px solid var(--accent);
-  margin-bottom: -3px;
 }
 
 /* ---- 공통 컨트롤 ---- */
@@ -109,8 +121,11 @@ button.primary:hover:not(:disabled) {
 }
 
 button.big {
-  padding: 13px 26px;
-  font-size: 1rem;
+  display: block;
+  width: 100%;
+  padding: 15px 26px;
+  font-size: 1.02rem;
+  border-radius: 12px;
   margin-top: 16px;
 }
 
@@ -123,13 +138,31 @@ button.big {
 
 .panel {
   gap: 14px;
+  animation: viewIn 0.22s ease;
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
 }
 
 .card {
   background: var(--panel);
   border: 1px solid var(--hairline);
-  border-radius: 14px;
-  padding: 26px 28px 28px;
+  border-radius: 16px;
+  padding: 22px 20px 24px;
   box-shadow: 0 2px 10px rgba(19, 38, 25, 0.05);
 }
 
